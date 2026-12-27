@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d20">
+  <meta name="description" content="Live Studio: organize vídeos e prepare suas transmissões.">
+  <title>Live Studio</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">▶</span> Live <b>Studio</b></a>
+  <nav><a class="active" href="#studio">Estúdio</a><a href="#destinos">Destinos</a><a href="#ajuda">Ajuda</a></nav>
+  <button id="installBtn" class="button small secondary" hidden>Instalar app</button>
+</header>
+
+<main class="layout" id="studio">
+  <aside class="panel sidebar">
+    <h2>Cenas</h2>
+    <button class="scene selected">◈ Cena principal</button>
+    <button class="scene" id="verticalScene">▯ Vídeo vertical</button>
+    <button class="scene" id="horizontalScene">▭ Vídeo horizontal</button>
+    <p class="section-label">FONTES</p>
+    <div class="source">▣ Vídeo selecionado</div>
+    <div class="source">♫ Áudio do vídeo</div>
+    <div class="tip">Dica: use vídeos que você criou ou tem autorização para transmitir.</div>
+  </aside>
+
+  <section class="workspace">
+    <section class="panel preview-panel">
+      <div class="panel-heading">
+        <div><h1>Pré-visualização</h1><p>Escolha um vídeo e confira antes de transmitir.</p></div>
+        <span class="pill" id="formatLabel">16:9 · Horizontal</span>
+      </div>
+      <div class="preview horizontal" id="preview">
+        <div class="empty" id="emptyState"><div class="play-symbol">▶</div><strong>Seu vídeo aparecerá aqui</strong><span>Adicione um arquivo de vídeo para começar.</span></div>
+        <video id="videoPlayer" controls playsinline hidden></video>
+      </div>
+      <div class="toolbar">
+        <label class="button primary" for="videoFiles">＋ Adicionar vídeos</label>
+        <input id="videoFiles" type="file" accept="video/*" multiple hidden>
+        <button class="button secondary" id="playBtn">▶ Reproduzir</button>
+        <button class="button secondary" id="pauseBtn">Ⅱ Pausar</button>
+        <button class="button secondary" id="loopBtn">↻ Repetir: não</button>
+        <select id="formatSelect" aria-label="Formato do vídeo">
+          <option value="horizontal">Horizontal 16:9</option>
+          <option value="vertical">Vertical 9:16</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Playlist</h2><p>Selecione um item para reproduzir.</p></div><span class="pill" id="videoCount">0 vídeos</span></div>
+      <div id="playlist" class="playlist"><p class="muted">Sua playlist está vazia.</p></div>
+      <div class="toolbar">
+        <button class="button secondary" id="previousBtn">◀ Anterior</button>
+        <button class="button secondary" id="nextBtn">Próximo ▶</button>
+        <button class="button secondary" id="clearBtn">Limpar lista</button>
+      </div>
+    </section>
+  </section>
+
+  <aside class="right-column">
+    <section class="panel" id="destinos">
+      <h2>Destinos de transmissão</h2>
+      <p>Cadastre os dados RTMP fornecidos oficialmente por cada plataforma.</p>
+      <div class="platform"><span>▶ YouTube</span><span class="status">A configurar</span></div>
+      <div class="platform"><span>🛍 Shopee Live</span><span class="status">A configurar</span></div>
+      <div class="platform"><span>🤝 Mercado Livre</span><span class="status">A configurar</span></div>
+      <div class="platform"><span>♪ TikTok</span><span class="status">A configurar</span></div>
+      <div class="platform"><span>▣ Twitch</span><span class="status">A configurar</span></div>
+      <p class="notice">A compatibilidade depende de cada plataforma liberar transmissão externa. Esta versão ainda não envia uma live.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Configuração RTMP</h2>
+      <label for="platform">Plataforma</label>
+      <select id="platform"><option>YouTube</option><option>Shopee Live</option><option>Mercado Livre</option><option>TikTok</option><option>Twitch</option><option>Outro destino</option></select>
+      <label for="rtmpServer">Servidor RTMP</label>
+      <input id="rtmpServer" type="url" placeholder="rtmp://servidor-fornecido">
+      <label for="streamKey">Chave de transmissão</label>
+      <input id="streamKey" type="password" placeholder="Chave fornecida pela plataforma" autocomplete="off">
+      <div class="toolbar">
+        <button class="button secondary" id="toggleKeyBtn">Mostrar chave</button>
+        <button class="button primary" id="saveDestinationBtn">Salvar destino</button>
+      </div>
+      <p class="micro">Por segurança, não compartilhe sua chave. Neste protótipo ela fica somente nesta sessão e não é enviada para lugar algum.</p>
+      <div id="saveMessage" class="save-message" role="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Transmissão</h2>
+      <button class="button primary full" id="prepareBtn">● Preparar transmissão</button>
+      <p class="micro">O envio real para plataformas será adicionado numa etapa posterior com um aplicativo desktop e um mecanismo de transmissão próprio.</p>
+    </section>
+  </aside>
+</main>
+
+<footer id="ajuda"><span>Live Studio · Protótipo PWA</span><span>Reprodução local de vídeos · Sem transmissão real</span></footer>
+<script src="app.js"></script>
+</body>
+</html>
